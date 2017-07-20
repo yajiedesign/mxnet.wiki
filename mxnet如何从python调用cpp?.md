@@ -31,13 +31,16 @@
 最后当你调用比如mx.symbol.FullyConnected时.就会调用FullyConnected对应的在5中创建的函数.
 
 ### 代理函数 ###
+以下全部C函数的调用通过ctypes实现,同样用的是全局变量_Lib
 
-5.1 在4中创建的函数中会调用C函数MXSymbolCreateAtomicSymbol来创建Symbol实例
+1. 调用C函数MXSymbolCreateAtomicSymbol来创建Symbol实例
 
-5.2 然后用返回的SymbolHandle创建python类Symbol的实例.
+2. 然后用返回的SymbolHandle调用_symbol_cls(前面保存的)创建python类Symbol的实例.这样一个python类Symbol的实例就和一个c++中的Symbol实例对应起来了
 
-5.3 调用Symbol._compose
+3. 接受参数,比如
+`mx.symbol.FullyConnected(data=data, weight=w, name="fc1", num_hidden=128)`
+用这些参数调用Symbol._compose
 
-5.4 _compose最后调用C函数MXSymbolCompose
+4. _compose用传入的参数调用C函数MXSymbolCompose,MXSymbolCompose会根据这些参数,完成Symbol组装.
 
 
