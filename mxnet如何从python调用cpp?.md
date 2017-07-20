@@ -1,4 +1,5 @@
 发现不少人关心这个问题.简单的说一下这个基本过程吧.
+
 1.调用C函数MXListAllOpNames.获取全部op的名字
 
 2.遍历每一个op名字.调用C函数NNGetOpHandle得到op的Handle
