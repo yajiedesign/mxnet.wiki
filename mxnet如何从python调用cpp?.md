@@ -24,7 +24,7 @@
 
 4.通过Handle调用C函数MXSymbolGetAtomicSymbolInfo获取op的详细信息
 
-5.根据op详细信息动态构造python函数.该函数就是创建op用的代理函数
+5.根据op详细信息动态构造python函数.该函数就是创建op用的代理函数(代理函数的功能在下一节)
 
 6.将5中构造的函数动态注入mxnet.symbol模块(部分op注入到其他模块)
 
